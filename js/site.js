@@ -31,7 +31,7 @@ let touched = false;
 function renderAlert() {
   if (!active) {
     alertBox.classList.remove('on');
-    alertBox.innerHTML = `<p class="alert-idle">${T('sim.idle', 'All three circuits are healthy. Tap one above.')}</p>`;
+    alertBox.innerHTML = `<p class="alert-idle">${T('sim.idle', 'Everything is fine. Tap one above.')}</p>`;
     return;
   }
   const c = CIRCUITS[active];
@@ -76,10 +76,3 @@ let start = 'en';
 try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ps.lang') || 'en'; } catch {}
 if (start === 'ar') applyLang('ar');
 
-// Line figure of a plug next to the device drawing (desktop and tablets only; it answers the pointer).
-const hl = document.getElementById('hl-plug');
-if (hl && matchMedia('(min-width: 700px) and (pointer: fine)').matches) {
-  import('./hairline.js').then(({ plug }) => {
-    plug(hl, { theme: 'light', play: true, intensity: 0.6, label: 'Line drawing of a plug moving towards a wall socket' });
-  }).catch(() => hl.remove());
-} else if (hl) { hl.remove(); }

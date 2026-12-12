@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -59,7 +59,7 @@
         <button class="brk" data-c="sockets" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.sockets">Sockets + heater</b></button>
         <button class="brk" data-c="ac" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.ac">AC units</b></button>
       </div>
-      <svg class="plan" id="plan" viewBox="0 0 560 330" role="img" aria-label="Floor plan of an example villa with three circuits">
+      <svg class="plan" id="plan" viewBox="0 0 560 330" role="img" aria-label="Floor plan of an example villa with three areas highlighted">
         <g class="rooms">
           <rect id="r-bed" x="10" y="10" width="150" height="110"/>
           <rect id="r-bath" x="160" y="10" width="62" height="60"/>
@@ -126,18 +126,6 @@
   </div>
 </section>
 
-<section class="band app" id="app">
-  <div class="wrap">
-    <h2 data-i18n="app.h">Everything in one app</h2>
-    <div class="phones">
-      <figure><div class="phone"><img src="img/phone-overview.webp" width="600" height="1298" loading="lazy" alt="Phone: your home's live electricity use"></div><figcaption data-i18n="app.p1">Your whole home at a glance.</figcaption></figure>
-      <figure><div class="phone"><img src="img/phone-map.webp" width="600" height="1298" loading="lazy" alt="Phone: floor plan with the problem rooms highlighted in red"></div><figcaption data-i18n="app.p2">The problem, shown on your own floor plan.</figcaption></figure>
-      <figure><div class="phone"><img src="img/phone-faults.webp" width="600" height="1298" loading="lazy" alt="Phone: list of alerts"></div><figcaption data-i18n="app.p3">Every alert, with when it happened.</figcaption></figure>
-    </div>
-    <p class="fine center" data-i18n="app.note">Screens from the PowerSense app with an example home.</p>
-  </div>
-</section>
-
 <section class="band who" id="who">
   <div class="wrap two">
     <div class="dev-fig small"><svg viewBox="0 0 420 330" class="box3d" role="img" aria-label="Drawing of the PowerSense sensor box with its screen, status light and cable glands">
@@ -148,9 +136,9 @@
           <polygon points="215,175 345,127 345,190 215,238" fill="#02060E" stroke="#FEC403" stroke-width="1.5"/>
           <g class="oled-iso" transform="matrix(1,-0.369,0,1,0,0)" font-family="ui-monospace,Menlo,Consolas,monospace">
             <text x="224" y="270" fill="#7FD4FF" font-size="10.5">POWERSENSE</text>
-            <text x="224" y="285" fill="#7FD4FF" font-size="10">240.0 V  4.50 A</text>
-            <text x="224" y="299" fill="#7FD4FF" font-size="10">PF 0.92  50.0 Hz</text>
-            <text x="224" y="315" fill="#7CF2A6" font-size="11" font-weight="700">OK  Normal</text>
+            <text x="224" y="287" fill="#7FD4FF" font-size="10">Home is safe</text>
+            
+            <text x="224" y="312" fill="#7CF2A6" font-size="12" font-weight="700">All good</text>
           </g>
           <circle cx="360" cy="190" r="6" fill="#E5484D"/><circle cx="360" cy="190" r="11" fill="#E5484D" opacity=".25"/>
           <g fill="#0B1B36"><ellipse cx="95" cy="245" rx="12" ry="9"/><ellipse cx="150" cy="268" rx="12" ry="9"/></g>
@@ -200,12 +188,12 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <img src="img/logo-light.png" alt="PowerSense" width="110" height="33">
-    <p data-i18n="foot.p">PowerSense is made in Muscat, Oman, and is being tested now. App screens show an example home.</p>
+    <p data-i18n="foot.p">PowerSense is made in Muscat, Oman, and is being tested now. The home on this page is an example.</p>
     <p class="fine">© 2026 PowerSense</p>
   </div>
 </footer>
 
-<script src="js/i18n.js?v=4"></script>
-<script type="module" src="js/site.js?v=4"></script>
+<script src="js/i18n.js?v=5"></script>
+<script type="module" src="js/site.js?v=5"></script>
 </body>
 </html>
