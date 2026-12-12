@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PowerSense: see which circuit failed, on your own floor plan</title>
-<meta name="description" content="PowerSense is a student-built prototype from Muscat, Oman. One small sensor per circuit measures your electricity, spots problems, and shows the affected circuit and rooms on your home's own floor plan.">
+<title>PowerSense: know what is happening with your home's electricity</title>
+<meta name="description" content="PowerSense shows you on your phone which part of your home has an electrical problem, warns you early, and shows what each part of your home costs in OMR. Made in Oman.">
 <meta name="theme-color" content="#04173A">
-<meta property="og:title" content="PowerSense: know which circuit failed">
-<meta property="og:description" content="One sensor per circuit. Faults shown on your home's own floor plan. Usage and cost in OMR. A prototype from Muscat, Oman.">
+<meta property="og:title" content="PowerSense: your home's electricity, on your phone">
+<meta property="og:description" content="Know where the problem is before you open the breaker board. Early warnings and costs in OMR. Made in Oman.">
 <meta property="og:image" content="https://pwrsense.github.io/PowerSense/img/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pwrsense.github.io/PowerSense/">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -26,10 +26,9 @@
   <div class="wrap top-in">
     <a href="#top" class="brand" aria-label="PowerSense home"><img src="img/logo-light.png" alt="PowerSense" width="132" height="40"></a>
     <nav class="nav" aria-label="Sections">
+      <a href="#benefits" data-i18n="nav.ben">Why PowerSense</a>
       <a href="#how" data-i18n="nav.how">How it works</a>
-      <a href="#faults" data-i18n="nav.faults">Faults</a>
-      <a href="#map" data-i18n="nav.map">Floor plan</a>
-      <a href="#device" data-i18n="nav.device">The device</a>
+      <a href="#faq" data-i18n="nav.faq">Questions</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <button class="lang" id="lang" type="button" aria-label="Switch language to Arabic"><span lang="ar">العربية</span></button>
@@ -38,28 +37,27 @@
 
 <main id="main">
 
-<!-- HERO: interactive board + floor plan -->
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="status" data-i18n="hero.status"><span class="dot"></span>Working prototype, built in Muscat</p>
-      <h1 data-i18n="hero.h1">The breaker tripped. PowerSense already knows which circuit, and which rooms.</h1>
-      <p class="lead" data-i18n="hero.lead">A small sensor box watches each circuit in your home. When something goes wrong, your phone shows the problem on your own floor plan, so you stop switching every breaker off and on to guess.</p>
+      <p class="status" data-i18n="hero.status"><span class="dot"></span>Made in Oman · now in testing</p>
+      <h1 data-i18n="hero.h1">Power went off? Your phone shows you where.</h1>
+      <p class="lead" data-i18n="hero.lead">PowerSense watches the electricity in every part of your home. When something goes wrong, you see the exact rooms on your phone, so you stop guessing at the breaker board.</p>
       <div class="cta-row">
-        <a class="btn gold" href="#how" data-i18n="hero.cta1">See how it works</a>
-        <a class="btn line" href="#contact" data-i18n="hero.cta2">Contact the team</a>
+        <a class="btn gold" href="https://wa.me/96877273734" target="_blank" rel="noopener" data-i18n="cta.wa">Message us on WhatsApp</a>
+        <a class="btn line" href="#how" data-i18n="cta.how">See how it works</a>
       </div>
     </div>
 
-    <div class="sim" aria-label="Interactive example: tap a breaker to simulate a fault">
+    <div class="sim" aria-label="Interactive example: tap a part of the home to see a problem">
       <div class="sim-head">
-        <span class="sim-title" data-i18n="sim.title">Try it: tap a circuit to simulate a fault</span>
+        <span class="sim-title" data-i18n="sim.title">Try it: tap one to see a problem</span>
         <span class="sim-tag" data-i18n="sim.tag">Example home</span>
       </div>
-      <div class="board" role="group" aria-label="Distribution board">
-        <button class="brk" data-c="lights" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.lights">Lights</b><small>10 A</small></button>
-        <button class="brk" data-c="sockets" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.sockets">Sockets + heater</b><small>20 A</small></button>
-        <button class="brk" data-c="ac" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.ac">AC units</b><small>25 A</small></button>
+      <div class="board" role="group" aria-label="Parts of the home">
+        <button class="brk" data-c="lights" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.lights">Lights</b></button>
+        <button class="brk" data-c="sockets" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.sockets">Sockets + heater</b></button>
+        <button class="brk" data-c="ac" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.ac">AC units</b></button>
       </div>
       <svg class="plan" id="plan" viewBox="0 0 560 330" role="img" aria-label="Floor plan of an example villa with three circuits">
         <g class="rooms">
@@ -98,152 +96,51 @@
         <g class="db"><rect x="86" y="134" width="34" height="32" rx="5"/><text x="103" y="155">DB</text></g>
       </svg>
       <div class="alert" id="alert" aria-live="polite">
-        <p class="alert-idle" data-i18n="sim.idle">All three circuits are healthy. Tap one above.</p>
+        <p class="alert-idle" data-i18n="sim.idle">Everything is fine. Tap one above.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROBLEM -->
-<section class="band problem" id="problem">
-  <div class="wrap two">
-    <div>
-      <h2 data-i18n="prob.h">A trip is easy to notice. The reason is not.</h2>
-      <p data-i18n="prob.p1">When the power goes off in part of a house, the distribution board gives you a row of switches and no explanation. Most people switch breakers off and on, one by one, until something works. The fault may come back an hour later, and nobody knows which room or which appliance caused it.</p>
-      <p data-i18n="prob.p2">Some problems give no warning at all: voltage that sits too high or too low for hours, a circuit that runs close to its limit every afternoon, or an air conditioner with a poor power factor. These slowly stress wiring and appliances long before anything trips.</p>
+<section class="band benefits" id="benefits">
+  <div class="wrap">
+    <h2 data-i18n="b.h">Your questions, answered in 30 seconds</h2>
+    <div class="ben">
+      <div><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><h3 data-i18n="b.1h">Why is my electricity bill so high?</h3><p data-i18n="b.1p">PowerSense shows what each part of your home costs you, in Omani rials: the AC, the water heater, the kitchen. You see exactly where the money goes.</p></div>
+      <div><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3 data-i18n="b.2h">Where is the electrical problem?</h3><p data-i18n="b.2p">Your phone shows the rooms and appliances affected, on a drawing of your own home. No more switching every breaker off and on to guess.</p></div>
+      <div><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span><h3 data-i18n="b.3h">Can I be warned before it gets worse?</h3><p data-i18n="b.3p">Yes. If too many appliances are on at once, or the power coming in is too high or too low, you get an alert early, before the power cuts or an appliance is damaged.</p></div>
+      <div><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><h3 data-i18n="b.4h">Will it work in my current home?</h3><p data-i18n="b.4p">Yes. There is no new wiring and no building work. A qualified electrician fits it next to your breaker board.</p></div>
+      <div class="get"><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></span><h3 data-i18n="b.5h">How do I get it?</h3><p data-i18n="b.5p">PowerSense is being tested now. Send us a WhatsApp message and we'll tell you when it's ready for your home.</p><a class="btn gold" href="https://wa.me/96877273734" target="_blank" rel="noopener" data-i18n="cta.wa">Message us on WhatsApp</a></div>
     </div>
-    <ul class="pain">
-      <li data-i18n="prob.l1"><b>Which breaker?</b> A villa board can have many circuits, and the labels are often missing or wrong.</li>
-      <li data-i18n="prob.l2"><b>Which room?</b> One circuit can feed sockets in three different rooms.</li>
-      <li data-i18n="prob.l3"><b>Why?</b> Without measurements you only see the trip, not the overload or the voltage problem that led to it.</li>
-      <li data-i18n="prob.l4"><b>How much?</b> The monthly bill shows one total, not which circuit used the energy.</li>
-    </ul>
   </div>
 </section>
 
-<!-- HOW IT WORKS (real sequence) -->
 <section class="band how" id="how">
   <div class="wrap">
-    <h2 data-i18n="how.h">How PowerSense works</h2>
-    <p class="intro" data-i18n="how.intro">Five steps, from the wire in your wall to the screen in your hand.</p>
-    <ol class="steps">
-      <li><span class="n">1</span><div><h3 data-i18n="how.s1h">A sensor box on each circuit</h3><p data-i18n="how.s1p">A qualified electrician installs one small PowerSense box for every circuit you want to watch. No rewiring of your home is needed.</p></div></li>
-      <li><span class="n">2</span><div><h3 data-i18n="how.s2h">It measures six things</h3><p data-i18n="how.s2p">Voltage, current, power, energy, frequency and power factor, measured all day, every day.</p></div></li>
-      <li><span class="n">3</span><div><h3 data-i18n="how.s3h">It sends readings over WiFi</h3><p data-i18n="how.s3p">Readings go securely to the PowerSense app, and only boxes registered to your home are accepted.</p></div></li>
-      <li><span class="n">4</span><div><h3 data-i18n="how.s4h">The app checks every reading</h3><p data-i18n="how.s4p">The PowerSense app compares each reading with the safe limits for that circuit and its breaker. When a value goes outside them, it opens a fault event and keeps it open until the circuit is healthy again.</p></div></li>
-      <li><span class="n">5</span><div><h3 data-i18n="how.s5h">You see it on your floor plan</h3><p data-i18n="how.s5p">The faulty circuit, its wires and every item on it light up on the drawing of your own home, on the website and on your phone.</p></div></li>
+    <h2 data-i18n="how.h">Simple to start</h2>
+    <ol class="steps three">
+      <li><span class="n">1</span><div><h3 data-i18n="how.1h">We install it</h3><p data-i18n="how.1p">A qualified electrician fits small PowerSense boxes next to your breaker board. No new wiring in your home.</p></div></li>
+      <li><span class="n">2</span><div><h3 data-i18n="how.2h">We map your home</h3><p data-i18n="how.2p">Your home's floor plan goes into the app, with every room, light, socket and AC.</p></div></li>
+      <li><span class="n">3</span><div><h3 data-i18n="how.3h">You relax</h3><p data-i18n="how.3p">Open the app any time. If something goes wrong, PowerSense shows you where.</p></div></li>
     </ol>
   </div>
 </section>
 
-<!-- MEASUREMENTS -->
-<section class="band measure" id="measure">
-  <div class="wrap">
-    <h2 data-i18n="m.h">What each box measures, in plain words</h2>
-    <div class="grid6">
-      <div class="m"><span class="u">V</span><h3 data-i18n="m.v">Voltage</h3><p data-i18n="m.vp">How hard the electricity is pushed. In Oman the normal supply is about 230 volts.</p></div>
-      <div class="m"><span class="u">A</span><h3 data-i18n="m.a">Current</h3><p data-i18n="m.ap">How much electricity flows through the circuit. Too much current is what heats wires and trips breakers.</p></div>
-      <div class="m"><span class="u">W</span><h3 data-i18n="m.w">Power</h3><p data-i18n="m.wp">How much the circuit is using right now. A kettle is about 2,000 watts; an LED bulb is about 10.</p></div>
-      <div class="m"><span class="u">kWh</span><h3 data-i18n="m.k">Energy</h3><p data-i18n="m.kp">What you used over time. This is what your electricity bill counts, so PowerSense turns it into Omani rials.</p></div>
-      <div class="m"><span class="u">Hz</span><h3 data-i18n="m.h2">Frequency</h3><p data-i18n="m.hp">How steady the grid is. It should stay very close to 50 hertz.</p></div>
-      <div class="m"><span class="u">PF</span><h3 data-i18n="m.pf">Power factor</h3><p data-i18n="m.pfp">How efficiently a load uses what it draws, from 0 to 1. A low value can point to a struggling motor or compressor.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAULTS -->
-<section class="band faults" id="faults">
-  <div class="wrap">
-    <h2 data-i18n="f.h">The problems PowerSense watches for</h2>
-    <p class="intro" data-i18n="f.intro">Each fault event shows the circuit, the measured value next to the limit, when it started, how long it lasted, and the rooms and items on that circuit.</p>
-    <div class="ftable" role="table" aria-label="Fault types">
-      <div class="fr fh" role="row"><span role="columnheader" data-i18n="f.c1">Fault</span><span role="columnheader" data-i18n="f.c2">What it means</span><span role="columnheader" data-i18n="f.c3">What you might do</span></div>
-      <div class="fr" role="row"><span role="cell"><i class="tagf red"></i><b data-i18n="f.oc">Overcurrent and overload</b></span><span role="cell" data-i18n="f.ocm">The circuit is drawing more than its breaker is rated for, or running close to it for a long time.</span><span role="cell" data-i18n="f.ocd">Move a heavy appliance to another circuit, or ask an electrician to check it.</span></div>
-      <div class="fr" role="row"><span role="cell"><i class="tagf amber"></i><b data-i18n="f.ov">Over-voltage</b></span><span role="cell" data-i18n="f.ovm">The supply is above the safe band around 230 V. Sensitive electronics suffer first.</span><span role="cell" data-i18n="f.ovd">If it repeats, report it to your electricity supplier with the times PowerSense recorded.</span></div>
-      <div class="fr" role="row"><span role="cell"><i class="tagf amber"></i><b data-i18n="f.uv">Under-voltage</b></span><span role="cell" data-i18n="f.uvm">The supply is below the safe band. Motors and compressors, like AC units, work harder and run hotter.</span><span role="cell" data-i18n="f.uvd">Check whether it hits one circuit or the whole home. All circuits at once points to the grid.</span></div>
-      <div class="fr" role="row"><span role="cell"><i class="tagf blue"></i><b data-i18n="f.pf">Low power factor</b></span><span role="cell" data-i18n="f.pfm">A load on the circuit is wasting a lot of what it draws. It is only checked when the circuit is actually in use.</span><span role="cell" data-i18n="f.pfd">Look at the motors on that circuit, such as an old AC or pump.</span></div>
-      <div class="fr" role="row"><span role="cell"><i class="tagf grey"></i><b data-i18n="f.off">Sensor offline</b></span><span role="cell" data-i18n="f.offm">A box stopped reporting, for example because its circuit lost power or the WiFi dropped.</span><span role="cell" data-i18n="f.offd">A box going silent is a clue too: it often means that circuit has no power.</span></div>
-    </div>
-    <figure class="shot wide">
-      <img src="img/app-overview.webp" width="1600" height="1011" loading="lazy" alt="PowerSense overview during an AC overcurrent: a red banner, live load 9.78 kW and the AC circuit at 110% of its breaker">
-      <figcaption data-i18n="f.cap">The live overview during a simulated AC overcurrent. Every circuit has its own module, like a breaker on a board. Demo data, not a real home.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- FLOOR PLAN + MARKERS -->
-<section class="band map" id="map">
-  <div class="wrap two">
-    <div>
-      <h2 data-i18n="map.h">Your own floor plan, not a generic list</h2>
-      <p data-i18n="map.p1">Upload the drawing of your home as a PDF or image, one sheet per floor. The installer places every socket, light, AC and water heater on it, draws the rooms, and traces which wires belong to which circuit. Each circuit is linked to its sensor box and its breaker rating.</p>
-      <p data-i18n="map.p2">When a fault starts, PowerSense highlights that circuit's wires in red, tints the rooms it passes through, and rings every item on it. You know where to look before you open the board.</p>
-      <h3 class="sub" data-i18n="map.mk">Every item has a clear ID</h3>
-      <div class="markerid" aria-label="Marker ID example GF-SKT-001">
-        <span class="seg"><b>GF</b><small data-i18n="map.k1">floor</small></span><span class="dash">-</span>
-        <span class="seg"><b>SKT</b><small data-i18n="map.k2">item type</small></span><span class="dash">-</span>
-        <span class="seg"><b>001</b><small data-i18n="map.k3">number</small></span>
-      </div>
-      <p class="fine" data-i18n="map.ex">GF-SKT-001 is the first socket on the ground floor. FF-AC-002 would be the second AC on the first floor. The same ID can go on a sticker next to the real socket.</p>
-      <ul class="legend">
-        <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="#E9A21B"/></svg><span data-i18n="lg.l">Light</span></li>
-        <li><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" fill="#1AA0E8"/></svg><span data-i18n="lg.s">Socket</span></li>
-        <li><svg viewBox="0 0 24 20"><rect x="1" y="3" width="22" height="14" rx="4" fill="#1DB954"/></svg><span data-i18n="lg.ac">AC or heater</span></li>
-        <li><svg viewBox="0 0 24 20"><rect x="1" y="2" width="22" height="16" rx="4" fill="#072F72"/></svg><span data-i18n="lg.db">Distribution board</span></li>
-        <li><svg viewBox="0 0 24 20"><rect x="1" y="3" width="22" height="14" rx="4" fill="#E5484D"/><circle cx="12" cy="10" r="9" fill="none" stroke="#E5484D" stroke-opacity=".4" stroke-width="2"/></svg><span data-i18n="lg.f">Item on a faulty circuit</span></li>
-      </ul>
-    </div>
-    <figure class="shot">
-      <img src="img/plan-fault.webp" width="1230" height="770" loading="lazy" alt="Floor plan with the AC circuit wires in red and the bedroom, family hall and majlis tinted, each AC unit ringed">
-      <figcaption data-i18n="map.cap">The real app: the AC circuit is overloaded, so its wires, its three AC units and the three rooms they serve are highlighted. Demo villa.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- APP -->
 <section class="band app" id="app">
   <div class="wrap">
-    <h2 data-i18n="app.h">One app, on the laptop and on the phone</h2>
-    <p class="intro" data-i18n="app.intro">These are real screens from the PowerSense prototype running its demo villa, a sandbox home with three simulated sensors and a scripted six-minute scenario of faults.</p>
+    <h2 data-i18n="app.h">Everything in one app</h2>
     <div class="phones">
-      <figure><div class="phone"><img src="img/phone-overview.webp" width="600" height="1298" loading="lazy" alt="Phone: live overview with live load and energy today"></div><figcaption data-i18n="app.p1">Live load, energy today, voltage and active faults.</figcaption></figure>
-      <figure><div class="phone"><img src="img/phone-map.webp" width="600" height="1298" loading="lazy" alt="Phone: floor plan with the AC circuit highlighted"></div><figcaption data-i18n="app.p2">The floor plan, with the faulty circuit in red.</figcaption></figure>
-      <figure><div class="phone"><img src="img/phone-faults.webp" width="600" height="1298" loading="lazy" alt="Phone: fault events grouped by circuit"></div><figcaption data-i18n="app.p3">Fault events, grouped by circuit, with the measured value.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone-overview.webp" width="600" height="1298" loading="lazy" alt="Phone: your home's live electricity use"></div><figcaption data-i18n="app.p1">Your whole home at a glance.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone-map.webp" width="600" height="1298" loading="lazy" alt="Phone: floor plan with the problem rooms highlighted in red"></div><figcaption data-i18n="app.p2">The problem, shown on your own floor plan.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone-faults.webp" width="600" height="1298" loading="lazy" alt="Phone: list of alerts"></div><figcaption data-i18n="app.p3">Every alert, with when it happened.</figcaption></figure>
     </div>
-    <ul class="feat">
-      <li data-i18n="app.f1"><b>Live overview.</b> Each sensor's status, live watts, today's kWh, voltage, fault count and a power history chart.</li>
-      <li data-i18n="app.f2"><b>Fault history.</b> Filter by type, see how long each one lasted and which items were affected.</li>
-      <li data-i18n="app.f3"><b>Usage and cost in OMR.</b> Energy per circuit, multiplied by the tariff you set.</li>
-      <li data-i18n="app.f4"><b>Roles.</b> Owners view; installers edit plans, circuits and sensors. Access is by invitation.</li>
-      <li data-i18n="app.f5"><b>Arabic and English.</b> The app is in English today; Arabic screens are planned, as on this website.</li>
-      <li data-i18n="app.f6"><b>Demo mode.</b> A separate sandbox home, clearly marked, that never mixes with real readings.</li>
-    </ul>
+    <p class="fine center" data-i18n="app.note">Screens from the PowerSense app with an example home.</p>
   </div>
 </section>
 
-<!-- COST -->
-<section class="band cost" id="cost">
+<section class="band who" id="who">
   <div class="wrap two">
-    <div>
-      <h2 data-i18n="cost.h">See where the money goes, circuit by circuit</h2>
-      <p data-i18n="cost.p">Your bill shows one number. PowerSense splits it by circuit, so you can see that the AC circuit used most of today's energy, or that the water heater runs all night. You enter your own tariff; the app does the rest.</p>
-    </div>
-    <div class="calc" aria-label="Example cost calculation">
-      <p class="calc-t" data-i18n="cost.t">Example from the demo villa (simulated)</p>
-      <div class="calc-row"><span data-i18n="cost.r1">AC circuit, energy today</span><b>1.51 kWh</b></div>
-      <div class="calc-row"><span data-i18n="cost.r2">Tariff set in the app</span><b>0.025 OMR/kWh</b></div>
-      <div class="calc-row sum"><span data-i18n="cost.r3">Cost so far today</span><b>0.038 OMR</b></div>
-      <p class="fine" data-i18n="cost.note">The tariff is an example setting. Use the rate on your own bill.</p>
-    </div>
-  </div>
-</section>
-
-<!-- DEVICE -->
-<section class="band device" id="device">
-  <div class="wrap">
-    <div class="dev">
-      <div class="dev-fig">
-        <svg viewBox="0 0 420 330" class="box3d" role="img" aria-label="Drawing of the PowerSense sensor box with its screen, status light and cable glands">
+    <div class="dev-fig small"><svg viewBox="0 0 420 330" class="box3d" role="img" aria-label="Drawing of the PowerSense sensor box with its screen, status light and cable glands">
           <defs><linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E3E8C"/><stop offset="1" stop-color="#072F72"/></linearGradient></defs>
           <polygon points="60,110 250,40 380,95 190,165" fill="url(#lid)"/>
           <polygon points="60,110 190,165 190,290 60,235" fill="#05224F"/>
@@ -260,112 +157,38 @@
           <path d="M95 252 C 90 300, 40 300, 20 320" stroke="#0B1B36" stroke-width="7" fill="none" stroke-linecap="round"/>
           <path d="M150 275 C 150 310, 200 315, 230 325" stroke="#0B1B36" stroke-width="7" fill="none" stroke-linecap="round"/>
           <text x="105" y="122" fill="#FEC403" font-family="Archivo,sans-serif" font-weight="800" font-size="20" transform="rotate(-20 105 122) skewX(10)">PWR SENSE</text>
-        </svg>
-        <div class="hl" id="hl-plug" aria-hidden="true"></div>
-      </div>
-      <div class="inside">
-        <h2 data-i18n="d.h">The PowerSense box</h2>
-        <p class="intro" data-i18n="d.intro">One small, sealed box for each circuit, installed by a qualified electrician. Once it is in place, you don't need to touch it.</p>
-        <h3 data-i18n="d.in">What it does for you</h3>
-        <ul>
-          <li data-i18n="d.i1"><b>Watches its circuit all the time.</b> Day and night, without you doing anything.</li>
-          <li data-i18n="d.i2"><b>Sends the readings to your phone.</b> Over your home WiFi, to the PowerSense app.</li>
-          <li data-i18n="d.i3"><b>Warns you on the spot.</b> A small screen, a light and a sound on the box show when something is wrong.</li>
-          <li data-i18n="d.i4"><b>Keeps working when the internet drops.</b> Nothing is lost while the WiFi is down.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY DIFFERENT + LIMITS -->
-<section class="band why" id="why">
-  <div class="wrap two">
+        </svg></div>
     <div>
-      <h2 data-i18n="w.h">What makes PowerSense different</h2>
-      <p data-i18n="w.intro">There are good energy monitors on the market. Smart meters measure the whole property, and some products watch individual circuits. PowerSense focuses on one question: where in my home is the problem?</p>
+      <h2 data-i18n="who.h">Made for homes and businesses in Oman</h2>
       <ul class="plus">
-        <li data-i18n="w.l1"><b>Your floor plan, not a list.</b> Faults appear on the drawing of your own home, with rooms and item IDs.</li>
-        <li data-i18n="w.l2"><b>Early warning.</b> Voltage, overload and power-factor problems are recorded before they turn into a trip.</li>
-        <li data-i18n="w.l3"><b>Made for Oman.</b> Costs in OMR, Muscat time, Arabic support planned, and a team based here.</li>
-        <li data-i18n="w.l4"><b>Built to be checked.</b> Every event keeps the measured value, the limit and the time, so an electrician starts with facts.</li>
-      </ul>
-    </div>
-    <div class="limits">
-      <h3 data-i18n="lim.h">Honest limits</h3>
-      <ul>
-        <li data-i18n="lim.l1">One box measures one circuit. A fault is located to the circuit and the items mapped to it, not to the exact socket, unless that item has its own box.</li>
-        <li data-i18n="lim.l2">It is built for problems that last seconds or longer. Very fast events, such as arcing or the spike of a short circuit, are not captured.</li>
-        <li data-i18n="lim.l3">"Likely cause" hints are estimates. Always let a qualified electrician confirm.</li>
-        <li data-i18n="lim.l4">PowerSense does not replace your breakers or residual-current protection. It tells you what they cannot.</li>
-        <li data-i18n="lim.l5">It is a prototype. It has not been certified and is not for sale yet.</li>
+        <li data-i18n="who.1"><b>Families in villas and houses</b> who want to find problems fast and keep the bill under control.</li>
+        <li data-i18n="who.2"><b>Landlords</b> who look after several homes and want to know about problems early.</li>
+        <li data-i18n="who.3"><b>Shops and small businesses</b> that can't afford to lose power to a fridge, AC or machine.</li>
+        <li data-i18n="who.4"><b>New buildings</b> that start with every part of the home mapped from day one.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- WHO -->
-<section class="band who" id="who">
-  <div class="wrap">
-    <h2 data-i18n="who.h">Who it is for</h2>
-    <div class="grid4">
-      <div><h3 data-i18n="who.1h">Villa owners</h3><p data-i18n="who.1p">Find the circuit behind a trip in seconds, and see which part of the house drives the bill.</p></div>
-      <div><h3 data-i18n="who.2h">Landlords and property managers</h3><p data-i18n="who.2p">Watch several units from one account, and send the electrician with the fault history already in hand.</p></div>
-      <div><h3 data-i18n="who.3h">Small businesses</h3><p data-i18n="who.3p">Know early when a fridge, AC or machine circuit is overloaded, before it stops trade.</p></div>
-      <div><h3 data-i18n="who.4h">Developers</h3><p data-i18n="who.4p">Hand over new buildings with every circuit mapped on the plan from day one.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- VISION 2040 -->
-<section class="band vision" id="vision">
-  <div class="wrap two">
-    <h2 data-i18n="v.h">Built in Oman, in the spirit of Vision 2040</h2>
-    <p data-i18n="v.p">Oman Vision 2040 calls for a digital economy, more efficient use of energy and safer buildings. PowerSense is a small, local contribution to all three: a homegrown product that turns electrical data into clear decisions for families and businesses here.</p>
-  </div>
-</section>
-
-<!-- TEAM + STATUS -->
-<section class="band team" id="team">
-  <div class="wrap two">
-    <div>
-      <h2 data-i18n="t.h">The team</h2>
-      <p data-i18n="t.p1">PowerSense was started by a second-year student at the University of Technology and Applied Sciences (UTAS) in Muscat, and is now built by a small student team. Hardware tests are planned with a qualified electrician and electrical engineers, who handle the test equipment, the safety gear and the design review.</p>
-      <p data-i18n="t.p2">The software, the web app and the device design are developed in-house.</p>
-    </div>
-    <div class="road">
-      <h3 data-i18n="r.h">Where we are now</h3>
-      <ol class="tl">
-        <li class="done" data-i18n="r.1"><b>Done.</b> Web app with live overview, floor plans, fault events, sensors and a demo villa.</li>
-        <li class="done" data-i18n="r.2"><b>Done.</b> Device design and full simulation of the box, including its screen and alarms.</li>
-        <li class="now" data-i18n="r.3"><b>Next.</b> Build the first boxes and test them on a bench with the electrical engineers.</li>
-        <li data-i18n="r.4"><b>Later.</b> A small pilot in real homes, after the safety tests pass.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
 <section class="band faq" id="faq">
   <div class="wrap">
-    <h2 data-i18n="q.h">Questions people ask</h2>
-    <details><summary data-i18n="q.1q">Can I buy PowerSense today?</summary><p data-i18n="q.1a">Not yet. It is a working prototype. Follow us on Instagram or email us to hear when a pilot opens.</p></details>
-    <details><summary data-i18n="q.2q">Do I need to change my wiring?</summary><p data-i18n="q.2a">No rewiring. A qualified electrician installs the box next to your distribution board.</p></details>
-    <details><summary data-i18n="q.3q">Is it safe?</summary><p data-i18n="q.3a">The box works next to 220-240 V mains, so only a qualified electrician should install it. The box is closed, fused and surge-protected. During development, faults are simulated in software; the team never creates real short circuits.</p></details>
-    <details><summary data-i18n="q.4q">What happens if the WiFi goes down?</summary><p data-i18n="q.4a">The box keeps measuring and keeps its readings safe until the connection is back. The app marks the sensor as offline until it reports again.</p></details>
-    <details><summary data-i18n="q.5q">Who can see my data?</summary><p data-i18n="q.5a">Only people you invite to your home in the app. Each sensor has its own secret key. We follow Oman's Personal Data Protection Law and will get legal advice before any customer data is stored outside Oman.</p></details>
-    <details><summary data-i18n="q.6q">Does it find the exact socket?</summary><p data-i18n="q.6a">It finds the circuit and lists every item mapped to it on your plan. To pin one appliance down, give it its own box.</p></details>
+    <h2 data-i18n="q.h">Questions</h2>
+    <details><summary data-i18n="q.3q">Does it replace my breakers?</summary><p data-i18n="q.3a">No. Your breakers keep protecting your home. PowerSense tells you where the problem is and warns you early.</p></details>
+    <details><summary data-i18n="q.4q">Does it show the exact socket?</summary><p data-i18n="q.4a">It shows the part of the home that has the problem and every room and appliance on it, so you know where to look.</p></details>
+    <details><summary data-i18n="q.5q">What if my internet goes off?</summary><p data-i18n="q.5a">PowerSense keeps working and catches up when the internet is back.</p></details>
+    <details><summary data-i18n="q.6q">Who can see my information?</summary><p data-i18n="q.6a">Only you and the people you invite.</p></details>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section class="band contact" id="contact">
   <div class="wrap">
-    <h2 data-i18n="c.h">Talk to the PowerSense team</h2>
-    <p class="intro" data-i18n="c.p">Questions, testing a box in your home later, or working with us: write to us.</p>
+    <h2 data-i18n="c.h">Want PowerSense in your home?</h2>
+    <p class="intro" data-i18n="c.p">Send us a message. We reply in Arabic or English.</p>
+    <div class="cta-row">
+      <a class="btn gold big" href="https://wa.me/96877273734" target="_blank" rel="noopener" data-i18n="cta.wa">Message us on WhatsApp</a>
+      <a class="btn line big" href="tel:+96877273734" data-i18n="cta.call">Call +968 7727 3734</a>
+    </div>
     <div class="links">
-      <a class="big-link" href="tel:+96877273734"><span class="lbl" data-i18n="c.phone">Call us</span><span class="val">+968 7727 3734</span></a>
-      <a class="big-link" href="https://wa.me/96877273734" target="_blank" rel="noopener"><span class="lbl">WhatsApp</span><span class="val">+968 7727 3734</span></a>
       <a class="big-link" href="mailto:pwrsense7@gmail.com"><span class="lbl" data-i18n="c.email">Email</span><span class="val">pwrsense7@gmail.com</span></a>
       <a class="big-link" id="ig" href="https://www.instagram.com/powersense.om/" target="_blank" rel="noopener"><span class="lbl">Instagram</span><span class="val" id="ig-handle">@powersense.om</span></a>
     </div>
@@ -377,12 +200,12 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <img src="img/logo-light.png" alt="PowerSense" width="110" height="33">
-    <p data-i18n="foot.p">PowerSense is a student prototype from Muscat, Oman. Screens shown use simulated demo data. Not yet certified or for sale.</p>
+    <p data-i18n="foot.p">PowerSense is made in Muscat, Oman, and is being tested now. App screens show an example home.</p>
     <p class="fine">© 2026 PowerSense</p>
   </div>
 </footer>
 
-<script src="js/i18n.js?v=3"></script>
-<script type="module" src="js/site.js?v=3"></script>
+<script src="js/i18n.js?v=4"></script>
+<script type="module" src="js/site.js?v=4"></script>
 </body>
 </html>

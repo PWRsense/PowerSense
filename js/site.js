@@ -7,21 +7,18 @@ const INSTAGRAM = 'powersense.om';
 const CIRCUITS = {
   lights: {
     rooms: ['bed', 'bath', 'kit', 'store', 'toilet', 'lobby', 'fam', 'maj'],
-    ids: 'GF-LGT-001 … GF-LGT-008',
     fault: 'sim.f.lights',
-    fb: ['Lights circuit: low power factor', 'Measured 0.42, limit 0.50, while the lights were on. A failing driver or fitting is a likely place to start.'],
+    fb: ['Lights: a light may be faulty', 'Something on the lights is not working as it should. The rooms affected are shaded red.'],
   },
   sockets: {
     rooms: ['bed', 'bath', 'kit', 'lobby', 'fam', 'maj'],
-    ids: 'GF-SKT-001 … GF-SKT-007 · GF-WH-001',
     fault: 'sim.f.sockets',
-    fb: ['Sockets and water heater: overload', 'Measured 21.4 A on a 20 A breaker for 3 minutes. The water heater and a kettle were on together.'],
+    fb: ['Sockets and heater: too many things on', 'The water heater and a kettle are on at the same time. Switch one off before the power cuts.'],
   },
   ac: {
-    rooms: ['bed', 'lobby', 'fam', 'maj'],
-    ids: 'GF-AC-001 · GF-AC-002 · GF-AC-003',
+    rooms: ['bed', 'fam', 'maj'],
     fault: 'sim.f.ac',
-    fb: ['AC circuit: overcurrent', 'Measured 27.5 A on a 25 A breaker. All three AC units started at the same time in the afternoon heat.'],
+    fb: ['AC units: too much load', 'All three ACs started together in the afternoon heat. These are the rooms they serve.'],
   },
 };
 
@@ -40,7 +37,8 @@ function renderAlert() {
   const c = CIRCUITS[active];
   const [title, body] = [T(c.fault + '.t', c.fb[0]), T(c.fault + '.b', c.fb[1])];
   alertBox.classList.add('on');
-  alertBox.innerHTML = `<p class="at">${title}</p><p>${body}</p><p class="ids" dir="ltr">${c.ids}</p>`;
+  const names = c.rooms.filter((r) => r !== 'lobby').map((r) => document.querySelector(`[data-i18n="room.${r}"]`)?.textContent || r).join(' · ');
+  alertBox.innerHTML = `<p class="at">${title}</p><p>${body}</p><p class="ids">${names}</p>`;
 }
 
 function setFault(name) {
