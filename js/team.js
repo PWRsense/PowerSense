@@ -10,7 +10,7 @@ const TEAM = [
   ['Ghadeer Hamza Allawati', 'غدير حمزة اللواتي', 'HR', 'Human Resources', 'الموارد البشرية'],
   ['Fadwa Salim Alyahmedi', 'فدوى سالم اليحمدي', 'PR', 'Public Relations', 'العلاقات العامة'],
   ['Weam Mohamed Al Falahi', 'وئام محمد الفلاحي', 'QA', 'Quality Assurance', 'ضمان الجودة'],
-  ['Noor Said Al-Alawi', 'نور سعيد العلوي', '', 'Media and Production', 'الإعلام والإنتاج'],
+  ['Noor Said Al-Alawi', 'نور سعيد العلوي', 'MP', 'Media and Production', 'الإعلام والإنتاج'],
 ];
 
 function initials(name) {
