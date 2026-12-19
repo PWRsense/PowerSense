@@ -10,7 +10,7 @@ const TEAM = [
   ['Ghadeer Hamza Allawati', 'غدير حمزة اللواتي', 'HR', 'Human Resources', 'الموارد البشرية'],
   ['Fadwa Salim Alyahmedi', 'فدوى سالم اليحمدي', 'PR', 'Public Relations', 'العلاقات العامة'],
   ['Weam Mohamed Al Falahi', 'وئام محمد الفلاحي', 'QA', 'Quality Assurance', 'ضمان الجودة'],
-  ['Noor Said Al-Alawi', 'نور سعيد العلوي', 'MPM', 'Media and Production Manager', 'مدير الإعلام والإنتاج'],
+  ['Noor Said Al-Alawi', 'نور سعيد العلوي', '', 'Media and Production', 'الإعلام والإنتاج'],
 ];
 
 function initials(name) {
@@ -27,7 +27,7 @@ function render(lang) {
     <li class="member${i === 0 ? ' lead-m' : ''}">
       <span class="av" aria-hidden="true">${esc(initials(en))}</span>
       <span class="nm">${esc(ar ? arn : en.replace(/-/g, "\u2011"))}</span>
-      <span class="rl"><span class="ab"><bdi dir="ltr">${esc(ab)}</bdi></span>${esc(ar ? rar : ren)}</span>
+      <span class="rl">${ab ? `<span class="ab"><bdi dir="ltr">${esc(ab)}</bdi></span>` : ""}${esc(ar ? rar : ren)}</span>
     </li>`).join('');
 }
 
