@@ -1,5 +1,6 @@
 // PowerSense website helper. Runs fully in the browser: no server, no AI service,
 // no keys, and nothing the visitor types is sent or stored anywhere.
+// Word matching + (when js/chat-nlp.js has loaded) a small meaning model, both local.
 (function () {
   'use strict';
   var BASE = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src.replace(/js\/chat\.js.*$/, '')) || '';
@@ -131,6 +132,39 @@
     });
   }
 
+  // ---------- character n-grams (helps with typos, Arabic word forms, dialect spellings) ----------
+  function grams(s) {
+    var out = Object.create(null);
+    norm(s).split(' ').forEach(function (w) {
+      if (!w || STOP.has(w)) return;
+      w = SYN[w] || w;
+      var p = ' ' + w + ' ';
+      for (var n = 3; n <= 4; n++) for (var i = 0; i + n <= p.length; i++) { var g = p.substr(i, n); out[g] = (out[g] || 0) + 1; }
+    });
+    return out;
+  }
+  var gdf = Object.create(null), gdocs = [];
+  KB.forEach(function (it, idx) {
+    it.p.concat([it.t.en, it.t.ar]).forEach(function (p) {
+      var g = grams(p); var ks = Object.keys(g); if (!ks.length) return;
+      ks.forEach(function (k) { gdf[k] = (gdf[k] || 0) + 1; });
+      gdocs.push({ i: idx, g: g });
+    });
+  });
+  var GN = gdocs.length;
+  function gidf(k) { return Math.log(1 + GN / (1 + (gdf[k] || 0))); }
+  function gvec(g) { var v = Object.create(null), n = 0; for (var k in g) { var w = (1 + Math.log(g[k])) * gidf(k); v[k] = w; n += w * w; } return { v: v, n: Math.sqrt(n) || 1 }; }
+  gdocs.forEach(function (d) { var r = gvec(d.g); d.v = r.v; d.n = r.n; });
+  function gmatch(q) {
+    var qv = gvec(grams(q)), best = Object.create(null);
+    gdocs.forEach(function (d) {
+      var dot = 0; for (var k in qv.v) if (d.v[k]) dot += qv.v[k] * d.v[k];
+      var s = dot / (qv.n * d.n); if (!(d.i in best) || s > best[d.i]) best[d.i] = s;
+    });
+    return best;
+  }
+  var GW = 0.35;
+
   function match(q) {
     var nq = norm(q);
     var tk = fixTypos(tokens(q));
@@ -140,7 +174,6 @@
     var known = 0;
     Object.keys(qtf).forEach(function (t) { var w = (1 + Math.log(qtf[t])) * idf(t); qn += w * w; if (df[t]) { qv[t] = w; known++; } });
     qn = Math.sqrt(qn);
-    if (!known) return [];
     var best = Object.create(null);
     docs.forEach(function (d) {
       var dot = 0;
@@ -155,12 +188,36 @@
       var s = dot / (qn * d.n);
       best[d.i] = 0.7 * (best[d.i] || 0) + 0.3 * Math.min(1, s * 2.2);
     });
+    var gb = gmatch(q);
+    for (var gi in gb) best[gi] = (1 - GW) * (best[gi] || 0) + GW * gb[gi];
     var cover = known / Object.keys(qtf).length;
     return Object.keys(best).map(function (i) { return { it: KB[i], s: cover <= 0.5 ? Math.min(best[i], MAYBE - 0.01) : cover < 0.6 ? Math.min(best[i], SURE - 0.01) : best[i] }; })
       .sort(function (a, b) { return b.s - a.s; });
   }
 
-  var api = { match: match, tokens: tokens, norm: norm, SURE: SURE, MAYBE: MAYBE, KB: KB };
+  // ---------- meaning model (chat-nlp.js), when it has loaded ----------
+  // Mixes word matching with meaning similarity. Without the model it behaves exactly as before.
+  var NLP_SURE = 0.5, NLP_SURE_LOW = 0.44, NLP_GAP = 0.04, NLP_MAYBE = 0.4;
+  function decide(q, nlp) {
+    var r = match(q);
+    if (!nlp || !nlp.ready) {
+      if (r.length && r[0].s >= SURE) return { kind: 'sure', list: r, alts: r[0].s < 0.75 ? r.slice(1, 4).filter(function (x) { return x.s >= MAYBE; }) : [] };
+      if (r.length && r[0].s >= MAYBE) return { kind: 'maybe', list: r.slice(0, 3) };
+      return { kind: 'none', list: [] };
+    }
+    var sc = nlp.scores(q), lex = Object.create(null);
+    r.forEach(function (x) { lex[x.it.id] = x.s; });
+    var list = KB.map(function (it, i) { var l = lex[it.id] || 0; return { it: it, s: 0.5 * sc.best[i] + 0.5 * l, lex: l }; })
+      .sort(function (a, b) { return b.s - a.s; });
+    var top = list[0];
+    if (sc.off > sc.top && top.lex < 0.42) return { kind: 'none', list: [] };
+    if (top.s >= NLP_SURE || (top.s >= NLP_SURE_LOW && top.s - list[1].s >= NLP_GAP))
+      return { kind: 'sure', list: list, alts: top.s < 0.7 ? list.slice(1, 4).filter(function (x) { return x.s >= NLP_MAYBE; }) : [] };
+    if (top.s >= NLP_MAYBE) return { kind: 'maybe', list: list.slice(0, 3) };
+    return { kind: 'none', list: [] };
+  }
+
+  var api = { match: match, decide: decide, tokens: tokens, norm: norm, SURE: SURE, MAYBE: MAYBE, KB: KB };
   if (typeof module !== 'undefined') module.exports = api;
   if (typeof document === 'undefined') return;
   window.PS_CHAT = api;
@@ -263,6 +320,7 @@
     opened = on;
     var panel = root.querySelector('.psc-panel'), fab = root.querySelector('.psc-fab');
     panel.hidden = !on; fab.setAttribute('aria-expanded', String(on)); root.classList.toggle('on', on);
+    if (on && window.PS_NLP && window.PS_NLP.load) window.PS_NLP.load(KB);
     if (on && !started) { started = true; bot(UI[pageLang()].hello, pageLang()); chips(START, pageLang()); }
     if (on && matchMedia('(min-width: 600px)').matches) setTimeout(function () { input.focus(); }, 30);
   }
@@ -296,14 +354,11 @@
     var lang = /[؀-ۿ]/.test(q) ? 'ar' : (/[a-z]/i.test(q) ? 'en' : pageLang());
     you(q);
     if (chipsBox) { chipsBox.remove(); chipsBox = null; }
-    var r = match(q);
+    var d = decide(q, window.PS_NLP);
     setTimeout(function () {
-      if (r.length && r[0].s >= SURE) {
-        // Not fully sure: offer the next best answers instead of the usual follow-ups.
-        var alts = r[0].s < 0.75 ? r.slice(1, 4).filter(function (x) { return x.s >= MAYBE; }).map(function (x) { return x.it.id; }) : [];
-        answer(r[0].it, lang, alts);
-      }
-      else if (r.length && r[0].s >= MAYBE) { bot(UI[lang].maybe, lang); chips(r.slice(0, 3).map(function (x) { return x.it.id; }), lang); }
+      // Not fully sure: offer the next best answers instead of the usual follow-ups.
+      if (d.kind === 'sure') answer(d.list[0].it, lang, d.alts.map(function (x) { return x.it.id; }));
+      else if (d.kind === 'maybe') { bot(UI[lang].maybe, lang); chips(d.list.map(function (x) { return x.it.id; }), lang); }
       else { bot(UI[lang].none, lang); chips(['contact', 'what_is', 'availability'], lang); }
     }, 250);
   }
