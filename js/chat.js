@@ -9,7 +9,9 @@
     wa: { href: 'https://api.whatsapp.com/send?phone=96877273734', text: 'WhatsApp +968 7727 3734' },
     call: { href: 'tel:+96877273734', text: '+968 7727 3734' },
     email: { href: 'mailto:info@pwrsense.com', text: 'info@pwrsense.com' },
-    ig: { href: 'https://www.instagram.com/powersense.om/', text: '@powersense.om' }
+    ig: { href: 'https://www.instagram.com/powersense.om/', text: '@powersense.om' },
+    game: { href: 'https://www.pwrsense.com/game/', text: 'www.pwrsense.com/game' },
+    founders: { href: 'https://www.pwrsense.com/founders.html', text: 'www.pwrsense.com/founders' }
   };
 
   // ---------- text matching ----------
@@ -246,7 +248,7 @@
     String(text).split('\n').forEach(function (line) {
       var isLi = /^(- |\d+\. )/.test(line);
       var p = el(isLi ? 'div' : 'p', isLi ? 'psc-li' : null);
-      line.split(/(\{wa\}|\{call\}|\{email\}|\{ig\})/).forEach(function (part) {
+      line.split(/(\{wa\}|\{call\}|\{email\}|\{ig\}|\{game\}|\{founders\})/).forEach(function (part) {
         var m = /^\{(\w+)\}$/.exec(part);
         if (m && LINKS[m[1]]) {
           var a = el('a', null, LINKS[m[1]].text); a.href = LINKS[m[1]].href;
