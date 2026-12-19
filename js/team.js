@@ -2,10 +2,10 @@
 const TEAM = [
   ['Majed Said Al-Sahib', 'ماجد سعيد الساحب', 'CEO', 'Chief Executive Officer', 'الرئيس التنفيذي'],
   ['Adam Khalid AlHusaini', 'آدم خالد الحسيني', 'CTO', 'Chief Technology Officer', 'الرئيس التقني'],
+  ['Moosa Ibrahim Al-Balushi', 'موسى إبراهيم البلوشي', 'R&D', 'R&D Officer', 'مسؤول البحث والتطوير'],
   ['Wajd Badar Al-Hasani', 'وجد بدر الحسني', 'COO', 'Chief Operating Officer', 'الرئيس التشغيلي'],
   ['Ruqaya Salim Al Rahbi', 'رقية سالم الرحبي', 'CFO', 'Chief Financial Officer', 'المدير المالي'],
   ['Zainab Saud Al-Hadrami', 'زينب سعود الحضرمي', 'CMO', 'Chief Marketing Officer', 'مدير التسويق'],
-  ['Moosa Ibrahim Al-Balushi', 'موسى إبراهيم البلوشي', 'R&D', 'R&D Officer', 'مسؤول البحث والتطوير'],
   ['Alhassan Abdulhakeem Almaini', 'الحسن عبدالحكيم المعيني', 'R&D', 'Research and Development', 'البحث والتطوير'],
   ['Ghadeer Hamza Allawati', 'غدير حمزة اللواتي', 'HR', 'Human Resources', 'الموارد البشرية'],
   ['Fadwa Salim Alyahmedi', 'فدوى سالم اليحمدي', 'PR', 'Public Relations', 'العلاقات العامة'],
