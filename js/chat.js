@@ -7,7 +7,7 @@
   var LINKS = {
     wa: { href: 'https://wa.me/96877273734', text: 'WhatsApp +968 7727 3734' },
     call: { href: 'tel:+96877273734', text: '+968 7727 3734' },
-    email: { href: 'mailto:pwrsense7@gmail.com', text: 'pwrsense7@gmail.com' },
+    email: { href: 'mailto:info@pwrsense.com', text: 'info@pwrsense.com' },
     ig: { href: 'https://www.instagram.com/powersense.om/', text: '@powersense.om' }
   };
 
