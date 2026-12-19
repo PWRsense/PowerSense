@@ -1,0 +1,4 @@
+The word-piece vectors in vec.bin and the pieces in vocab.txt are derived from
+sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (ONNX export by Xenova),
+licensed under the Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Changes: vocabulary reduced to English/Arabic pieces, one vector per piece, reduced to 128 numbers (PCA), int8.

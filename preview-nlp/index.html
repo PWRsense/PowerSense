@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerSense: know what is happening with your home's electricity</title>
+<meta name="description" content="PowerSense shows you on your phone which part of your home has an electrical problem, warns you early, and shows what each part of your home costs in OMR. Made in Oman.">
+<meta name="theme-color" content="#04173A">
+<meta property="og:title" content="PowerSense: your home's electricity, on your phone">
+<meta property="og:description" content="Know where the problem is before you open the breaker board. Early warnings and costs in OMR. Made in Oman.">
+<meta property="og:image" content="https://www.pwrsense.com/img/og.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.pwrsense.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;125,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=8">
+<link rel="stylesheet" href="../css/chat.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a href="#top" class="brand" aria-label="PowerSense home"><img src="../img/logo-light.png" alt="PowerSense" width="132" height="40"></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#benefits" data-i18n="nav.ben">Benefits</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#faq" data-i18n="nav.faq">Questions</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="../founders.html" data-i18n="nav.team">Founders</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language to Arabic"><span lang="ar">العربية</span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="status" data-i18n="hero.status"><span class="dot"></span>Made in Oman · now in testing</p>
+      <h1 data-i18n="hero.h1">Power went off? Your phone shows you where.</h1>
+      <p class="lead" data-i18n="hero.lead">PowerSense watches the electricity in every part of your home. When something goes wrong, you see the exact rooms on your phone, so you stop guessing at the breaker board.</p>
+      <div class="cta-row">
+        <a class="btn gold" href="https://api.whatsapp.com/send?phone=96877273734" target="_blank" rel="noopener" data-i18n="cta.wa">Message us on WhatsApp</a>
+        <a class="btn line" href="#how" data-i18n="cta.how">See how it works</a>
+      </div>
+    </div>
+
+    <div class="sim" aria-label="Interactive example: tap a part of the home to see a problem">
+      <div class="sim-head">
+        <span class="sim-title" data-i18n="sim.title">Try it: tap one to see a problem</span>
+        <span class="sim-tag" data-i18n="sim.tag">Example home</span>
+      </div>
+      <div class="board" role="group" aria-label="Parts of the home">
+        <button class="brk" data-c="lights" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.lights">Lights</b></button>
+        <button class="brk" data-c="sockets" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.sockets">Sockets + heater</b></button>
+        <button class="brk" data-c="ac" type="button" aria-pressed="false"><span class="sw"></span><b data-i18n="c.ac">AC units</b></button>
+      </div>
+      <svg class="plan" id="plan" viewBox="0 0 560 330" role="img" aria-label="Floor plan of an example villa with three areas highlighted">
+        <g class="rooms">
+          <rect id="r-bed" x="10" y="10" width="150" height="110"/>
+          <rect id="r-bath" x="160" y="10" width="62" height="60"/>
+          <rect id="r-kit" x="222" y="10" width="160" height="110"/>
+          <rect id="r-store" x="382" y="10" width="168" height="110"/>
+          <rect id="r-toilet" x="10" y="120" width="70" height="52"/>
+          <rect id="r-lobby" x="80" y="120" width="470" height="52"/>
+          <rect id="r-fam" x="10" y="172" width="260" height="148"/>
+          <rect id="r-maj" x="270" y="172" width="280" height="148"/>
+        </g>
+        <g class="labels">
+          <text x="18" y="26" data-i18n="room.bed">Bedroom</text><text x="168" y="26" data-i18n="room.bath">Bath</text>
+          <text x="230" y="26" data-i18n="room.kit">Kitchen</text><text x="390" y="26" data-i18n="room.store">Store</text>
+          <text x="18" y="136" data-i18n="room.toilet">Toilet</text><text x="88" y="136" data-i18n="room.lobby">Lobby</text>
+          <text x="18" y="188" data-i18n="room.fam">Family hall</text><text x="278" y="188" data-i18n="room.maj">Majlis</text>
+        </g>
+        <g class="wire w-lights" data-c="lights">
+          <path d="M110 150 H520 M150 150 V60 M300 150 V60 M460 150 V60 M190 150 V40 M150 150 V250 M300 150 V250 M460 150 V250 M40 150 V146"/>
+          <circle cx="150" cy="60" r="6"/><circle cx="300" cy="60" r="6"/><circle cx="460" cy="60" r="6"/><circle cx="190" cy="40" r="6"/>
+          <circle cx="150" cy="250" r="6"/><circle cx="300" cy="250" r="6"/><circle cx="460" cy="250" r="6"/><circle cx="40" cy="146" r="6"/>
+        </g>
+        <g class="wire w-sockets" data-c="sockets">
+          <path d="M110 160 H530 M30 160 V300 M130 160 V90 M210 160 V58 M260 160 V24 M360 160 V90 M240 160 V300 M300 160 V300 M530 160 V280"/>
+          <rect x="24" y="294" width="12" height="12"/><rect x="124" y="84" width="12" height="12"/><rect x="254" y="18" width="12" height="12"/>
+          <rect x="354" y="84" width="12" height="12"/><rect x="234" y="294" width="12" height="12"/><rect x="294" y="294" width="12" height="12"/><rect x="524" y="274" width="12" height="12"/>
+          <rect class="tag" x="198" y="50" width="26" height="16" rx="4"/><text class="tagt" x="211" y="62">WH</text>
+        </g>
+        <g class="wire w-ac" data-c="ac">
+          <path d="M110 140 H410 M100 140 V30 M120 140 V300 M410 140 V300"/>
+          <g class="ac-m"><rect x="84" y="20" width="32" height="20" rx="5"/><text x="100" y="34">AC</text></g>
+          <g class="ac-m"><rect x="104" y="290" width="32" height="20" rx="5"/><text x="120" y="304">AC</text></g>
+          <g class="ac-m"><rect x="394" y="290" width="32" height="20" rx="5"/><text x="410" y="304">AC</text></g>
+        </g>
+        <g class="db"><rect x="86" y="134" width="34" height="32" rx="5"/><text x="103" y="155">DB</text></g>
+      </svg>
+      <div class="alert" id="alert" aria-live="polite">
+        <p class="alert-idle" data-i18n="sim.idle">Everything is fine. Tap one above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band benefits" id="benefits">
+  <div class="wrap">
+    <h2 data-i18n="b.h">Your questions, answered in 30 seconds</h2>
+    <div class="ben">
+      <div><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><h3 data-i18n="b.1h">Why is my electricity bill so high?</h3><p data-i18n="b.1p">PowerSense shows what each part of your home costs you, in Omani rials: the AC, the water heater, the kitchen. You see exactly where the money goes.</p></div>
+      <div><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3 data-i18n="b.2h">Where is the electrical problem?</h3><p data-i18n="b.2p">Your phone shows the rooms and appliances affected, on a drawing of your own home. No more switching every breaker off and on to guess.</p></div>
+      <div><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span><h3 data-i18n="b.3h">Can I be warned before it gets worse?</h3><p data-i18n="b.3p">Yes. If too many appliances are on at once, or the power coming in is too high or too low, you get an alert early, before the power cuts or an appliance is damaged.</p></div>
+      <div><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><h3 data-i18n="b.4h">Will it work in my current home?</h3><p data-i18n="b.4p">Yes. There is no new wiring and no building work. A qualified electrician fits it next to your breaker board.</p></div>
+      <div class="get"><span class="ico-b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></span><h3 data-i18n="b.5h">How do I get it?</h3><p data-i18n="b.5p">PowerSense is being tested now. Send us a WhatsApp message and we'll tell you when it's ready for your home.</p><a class="btn gold" href="https://api.whatsapp.com/send?phone=96877273734" target="_blank" rel="noopener" data-i18n="cta.wa">Message us on WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2 data-i18n="how.h">Simple to start</h2>
+    <ol class="steps three">
+      <li><span class="n">1</span><div><h3 data-i18n="how.1h">We install it</h3><p data-i18n="how.1p">A qualified electrician fits small PowerSense boxes next to your breaker board. No new wiring in your home.</p></div></li>
+      <li><span class="n">2</span><div><h3 data-i18n="how.2h">We map your home</h3><p data-i18n="how.2p">Your home's floor plan goes into the app, with every room, light, socket and AC.</p></div></li>
+      <li><span class="n">3</span><div><h3 data-i18n="how.3h">You relax</h3><p data-i18n="how.3p">Open the app any time. If something goes wrong, PowerSense shows you where.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band who" id="who">
+  <div class="wrap two">
+    <div class="dev-fig small"><svg viewBox="0 0 420 330" class="box3d" role="img" aria-label="Drawing of the PowerSense sensor box with its screen, status light and cable glands">
+          <defs><linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E3E8C"/><stop offset="1" stop-color="#072F72"/></linearGradient></defs>
+          <polygon points="60,110 250,40 380,95 190,165" fill="url(#lid)"/>
+          <polygon points="60,110 190,165 190,290 60,235" fill="#05224F"/>
+          <polygon points="190,165 380,95 380,220 190,290" fill="#0A3576"/>
+          <polygon points="215,175 345,127 345,190 215,238" fill="#02060E" stroke="#FEC403" stroke-width="1.5"/>
+          <g class="oled-iso" transform="matrix(1,-0.369,0,1,0,0)" font-family="ui-monospace,Menlo,Consolas,monospace">
+            <text x="224" y="270" fill="#7FD4FF" font-size="10.5">POWERSENSE</text>
+            <text x="224" y="287" fill="#7FD4FF" font-size="10">Home is safe</text>
+            
+            <text x="224" y="312" fill="#7CF2A6" font-size="12" font-weight="700">All good</text>
+          </g>
+          <circle cx="360" cy="190" r="6" fill="#E5484D"/><circle cx="360" cy="190" r="11" fill="#E5484D" opacity=".25"/>
+          <g fill="#0B1B36"><ellipse cx="95" cy="245" rx="12" ry="9"/><ellipse cx="150" cy="268" rx="12" ry="9"/></g>
+          <path d="M95 252 C 90 300, 40 300, 20 320" stroke="#0B1B36" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M150 275 C 150 310, 200 315, 230 325" stroke="#0B1B36" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <text x="105" y="122" fill="#FEC403" font-family="Archivo,sans-serif" font-weight="800" font-size="20" transform="rotate(-20 105 122) skewX(10)">PWR SENSE</text>
+        </svg></div>
+    <div>
+      <h2 data-i18n="who.h">Made for homes and businesses in Oman</h2>
+      <ul class="plus">
+        <li data-i18n="who.1"><b>Families in villas and houses</b> who want to find problems fast and keep the bill under control.</li>
+        <li data-i18n="who.2"><b>Landlords</b> who look after several homes and want to know about problems early.</li>
+        <li data-i18n="who.3"><b>Shops and small businesses</b> that can't afford to lose power to a fridge, AC or machine.</li>
+        <li data-i18n="who.4"><b>New buildings</b> that start with every part of the home mapped from day one.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2 data-i18n="q.h">Questions</h2>
+    <details><summary data-i18n="q.3q">Does it replace my breakers?</summary><p data-i18n="q.3a">No. Your breakers keep protecting your home. PowerSense tells you where the problem is and warns you early.</p></details>
+    <details><summary data-i18n="q.4q">Does it show the exact socket?</summary><p data-i18n="q.4a">It shows the part of the home that has the problem and every room and appliance on it, so you know where to look.</p></details>
+    <details><summary data-i18n="q.5q">What if my internet goes off?</summary><p data-i18n="q.5a">PowerSense keeps working and catches up when the internet is back.</p></details>
+    <details><summary data-i18n="q.6q">Who can see my information?</summary><p data-i18n="q.6a">Only you and the people you invite.</p></details>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 data-i18n="c.h">Want PowerSense in your home?</h2>
+    <p class="intro" data-i18n="c.p">Send us a message. We reply in Arabic or English.</p>
+    <div class="ccards">
+      <a class="ccard wa" href="https://api.whatsapp.com/send?phone=96877273734" target="_blank" rel="noopener">
+        <span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></span>
+        <span class="lbl" data-i18n="c.wa.l">WhatsApp</span>
+        <span class="val"><bdi dir="ltr">+968 7727 3734</bdi></span>
+        <span class="hint" data-i18n="c.wa.h">Message us. This is the fastest way.</span>
+      </a>
+      <a class="ccard" href="tel:+96877273734">
+        <span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+        <span class="lbl" data-i18n="c.call.l">Call us</span>
+        <span class="val"><bdi dir="ltr">+968 7727 3734</bdi></span>
+        <span class="hint" data-i18n="c.call.h">Tap to call from your phone.</span>
+      </a>
+      <a class="ccard" href="mailto:info@pwrsense.com">
+        <span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>
+        <span class="lbl" data-i18n="c.email">Email</span>
+        <span class="val"><bdi dir="ltr">info@pwrsense.com</bdi></span>
+        <span class="hint" data-i18n="c.email.h">For longer questions and partners.</span>
+      </a>
+      <a class="ccard" id="ig" href="https://www.instagram.com/powersense.om/" target="_blank" rel="noopener">
+        <span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></span>
+        <span class="lbl">Instagram</span>
+        <span class="val"><bdi dir="ltr" id="ig-handle">@powersense.om</bdi></span>
+        <span class="hint" data-i18n="c.ig.h">See our news and videos.</span>
+      </a>
+    </div>
+    <div class="links">
+      <a class="big-link game" href="../game/" target="_blank" rel="noopener"><span class="lbl" data-i18n="c.game.l">Play our game</span><span class="val" data-i18n="c.game.v">Save the House</span><span class="sub" data-i18n="c.game.s">This is PowerSense's own game. Anyone can play it for free, on a phone, tablet or computer. Find the problem room, then see who gets the top score.</span><span class="go" data-i18n="c.game.go">Play now</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="../img/logo-light.png" alt="PowerSense" width="110" height="33">
+    <p data-i18n="foot.p">PowerSense is made in Muscat, Oman, and is being tested now. The home on this page is an example.</p>
+    <p class="foot-links"><a href="#contact" data-i18n="nav.contact">Contact</a> · <a href="../founders.html" data-i18n="nav.team">Founders</a></p>
+    <p class="fine">© 2026 PowerSense</p>
+  </div>
+</footer>
+
+<script src="../js/i18n.js?v=9"></script>
+<script type="module" src="../js/site.js?v=8"></script>
+<script src="../js/chat-kb.js?v=8" defer></script>
+<script src="js/chat-nlp.js?v=1" defer></script>
+<script src="js/chat.js?v=10" defer></script>
+</body>
+</html>
