@@ -1,6 +1,6 @@
 // Founders page: team list + language toggle. Edit the TEAM list to change names or roles.
 const TEAM = [
-  ['Majed Said Al-Sahib', 'ماجد سعيد الصاحب', 'CEO', 'Chief Executive Officer', 'الرئيس التنفيذي'],
+  ['Majed Said Al-Sahib', 'ماجد سعيد الساحب', 'CEO', 'Chief Executive Officer', 'الرئيس التنفيذي'],
   ['Adam Khalid AlHusaini', 'آدم خالد الحسيني', 'CTO', 'Chief Technology Officer', 'الرئيس التقني'],
   ['Moosa Ibrahim Al-Balushi', 'موسى إبراهيم البلوشي', 'R&D', 'Research and Development', 'البحث والتطوير'],
   ['Wajd Badar Al-Hasani', 'وجد بدر الحسني', 'COO', 'Chief Operating Officer', 'الرئيس التشغيلي'],
@@ -9,7 +9,7 @@ const TEAM = [
   ['Fadwa Salim Alyahmedi', 'فدوى سالم اليحمدي', 'PR', 'Public Relations', 'العلاقات العامة'],
   ['Zainab Saud Al-Hadrami', 'زينب سعود الحضرمي', 'CMO', 'Chief Marketing Officer', 'مدير التسويق'],
   ['Weam Mohamed Al Falahi', 'وئام محمد الفلاحي', 'QA', 'Quality Assurance', 'ضمان الجودة'],
-  ['Noor Said Al-Alawi', 'نور سعيد العلوي', 'MPM', '', ''],
+  ['Noor Said Al-Alawi', 'نور سعيد العلوي', 'MPM', 'Media and Production Manager', 'مدير الإعلام والإنتاج'],
   ['Alhassan Abdulhakeem Almaini', 'الحسن عبدالحكيم المعيني', 'R&D', 'Research and Development', 'البحث والتطوير'],
 ];
 
