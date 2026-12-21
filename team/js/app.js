@@ -93,6 +93,7 @@ function buildShell() {
       h('h4', null, t('work')),
       navLink('#/tasks', 'tasks', t('tasks'), 'tasks', true),
       navLink('#/ideas', 'lightbulb', t('ideas'), 'ideas', true),
+      navLink('#/reels', 'clapperboard', t('reels'), 'reels'),
       navLink('#/files', 'folder', t('files'), 'files'),
       can.finance() ? navLink('#/finance', 'wallet', t('finance'), 'finance') : null,
       h('h4', null, h('a', { href: '#/teams', dataset: { nav: 'teams' } }, t('teams'))),
@@ -141,6 +142,7 @@ function openQuick() {
   const items = [
     postableTeams().length && ['plus', t('post_update'), t('qa_update'), () => openUpdateForm({})],
     ['lightbulb', t('share_idea'), t('qa_idea'), () => openIdeaForm({})],
+    ['clapperboard', t('new_reel'), t('rs_who_script'), () => openReelForm({})],
     postableTeams().length && ['tasks', t('add_task'), t('qa_task'), () => openTaskForm({})],
     can.anyLead() && ['calendar', t('add_event'), t('qa_event'), () => openEventForm({})],
     can.anyLead() && ['megaphone', t('new_announcement'), t('qa_ann'), () => openAnnouncementForm({})],
@@ -156,7 +158,7 @@ async function openSearch() {
   const out = h('div', { class: 'results', role: 'listbox' });
   const m = modal({ title: t('search'), body: h('div', null, inp, out) });
   let timer, active = 0;
-  const pages = [['#/home', t('home'), 'home'], ['#/announcements', t('announcements'), 'megaphone'], ['#/calendar', t('calendar'), 'calendar'], ['#/journey', t('journey'), 'route'], ['#/tasks', t('tasks'), 'tasks'], ['#/ideas', t('ideas'), 'lightbulb'], ['#/files', t('files'), 'folder'], ...(can.finance() ? [['#/finance', t('finance'), 'wallet']] : []), ['#/people', t('people'), 'users'], ['#/profile', t('my_profile'), 'user'], ...S.teams.map(tm => ['#/team/' + tm.id, teamName(tm), 'users'])];
+  const pages = [['#/home', t('home'), 'home'], ['#/announcements', t('announcements'), 'megaphone'], ['#/calendar', t('calendar'), 'calendar'], ['#/journey', t('journey'), 'route'], ['#/tasks', t('tasks'), 'tasks'], ['#/ideas', t('ideas'), 'lightbulb'], ['#/reels', t('reels'), 'clapperboard'], ['#/files', t('files'), 'folder'], ...(can.finance() ? [['#/finance', t('finance'), 'wallet']] : []), ['#/people', t('people'), 'users'], ['#/profile', t('my_profile'), 'user'], ...S.teams.map(tm => ['#/team/' + tm.id, teamName(tm), 'users'])];
   const show = rows => {
     clear(out); active = 0;
     if (!rows.length) return out.append(h('p', { class: 'quiet' }, t('no_results')));

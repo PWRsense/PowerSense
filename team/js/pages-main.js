@@ -94,9 +94,9 @@ route('home', async (view) => {
 
 function activityItem(a) {
   const m = S.membersById[a.member_id];
-  const link = { announcement: '#/announcements', update: a.team_id ? '#/team/' + a.team_id : '#/home', idea: '#/ideas?id=' + a.object_id, event: '#/calendar', file: '#/files', ledger: '#/finance', task: '#/tasks', member: '#/people' }[a.object_type] || '#/home';
-  return h('li', null, avatar(m, 26), h('div', null,
-    h('p', null, h('b', null, memberName(m)), ' ', t('act_' + a.verb, { team: teamName(S.teamsById[a.team_id]) }), a.title ? [' ', h('a', { href: link }, a.title)] : null),
+  const link = { announcement: '#/announcements', update: a.team_id ? '#/team/' + a.team_id : '#/home', idea: '#/ideas?id=' + a.object_id, event: '#/calendar', file: '#/files', ledger: '#/finance', task: '#/tasks', member: '#/people', reel: '#/reels?id=' + a.object_id }[a.object_type] || '#/home';
+  return h('li', null, m ? avatar(m, 26) : h('span', { class: 'av claude-av', 'aria-hidden': 'true' }, icon('sparkles', 14)), h('div', null,
+    h('p', null, h('b', null, m ? memberName(m) : 'Claude'), ' ', t('act_' + a.verb, { team: teamName(S.teamsById[a.team_id]) }), a.title ? [' ', h('a', { href: link }, a.title)] : null),
     h('small', { class: 'muted' }, fmtWhen(a.created_at))));
 }
 

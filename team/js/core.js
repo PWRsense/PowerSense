@@ -168,7 +168,7 @@ async function loadBase() {
 // Private files: upload to the "portal" bucket, show through short-lived signed links.
 const PATH_SAFE = s => s.normalize('NFKD').replace(/[^\w.\-]+/g, '_').replace(/_+/g, '_').slice(-80) || 'file';
 async function uploadFile(file, scope) {
-  if (file.size > 25 * 1048576) throw new Error(t('err_too_big'));
+  if (file.size > 50 * 1048576) throw new Error(t('err_too_big'));
   const path = `${scope || 'company'}/${S.me.id}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}-${PATH_SAFE(file.name)}`;
   const { error } = await sb.storage.from('portal').upload(path, file, { contentType: file.type || 'application/octet-stream', upsert: false });
   if (error) throw new Error(friendlyError(error));
