@@ -15,7 +15,7 @@ route('teams', async (view) => {
   S.teams.forEach(tm => {
     const people = teamMembersOf(tm.id);
     grid.append(h('a', { class: 'team-card', href: '#/team/' + tm.id, style: { '--tc': tm.color } },
-      h('div', { class: 'tc-top' }, h('span', { class: 'tc-ic' }, icon(TEAM_IC[tm.icon] || 'users', 20)), can.inTeam(tm.id) && !can.admin() ? h('span', { class: 'chip sm mine' }, t('your_team')) : null),
+      h('div', { class: 'tc-top' }, h('span', { class: 'tc-ic' }, icon(TEAM_IC[tm.icon] || 'users', 20)), can.inTeam(tm.id) && !can.manager() ? h('span', { class: 'chip sm mine' }, t('your_team')) : null),
       h('h2', null, teamName(tm)), h('p', null, tm.description),
       h('div', { class: 'tc-stats' },
         h('span', null, h('b', null, ups.filter(x => x.team_id === tm.id).length), t('updates_30d')),
@@ -202,7 +202,7 @@ async function filesView(box, { team, folder = '', page }) {
   const files = await q(fq);
   if (team && can.inTeam(team)) box.append(h('div', { class: 'row-end' }, h('button', { class: 'btn sm', onclick: () => openFileForm({ team }) }, icon('upload', 15), t('add_files'))));
   if (page) {
-    box.append(h('div', { class: 'folders' }, FOLDERS.map(f => h('a', { class: 'folder' + (folder === f ? ' on' : ''), href: folder === f ? '#/files' : '#/files?folder=' + f },
+    box.append(h('div', { class: 'folders' }, FOLDERS_FOR_ME().map(f => h('a', { class: 'folder' + (folder === f ? ' on' : ''), href: folder === f ? '#/files' : '#/files?folder=' + f },
       icon('folder', 22), h('b', null, t('folder_' + f)), h('small', null, t('n_files', { n: files.filter(x => x.folder === f).length }))))));
   }
   const search = h('input', { type: 'search', class: 'search-in', placeholder: t('search_files'), 'aria-label': t('search_files') });
@@ -220,7 +220,7 @@ async function filesView(box, { team, folder = '', page }) {
         h('a', { href: '#', class: 'f-name', onclick: open }, h('b', null, f.name), f.description ? h('small', null, f.description) : null),
         h('span', { class: 'f-meta' }, h('span', { class: 'chip sm' }, t('folder_' + f.folder)), f.team_id ? teamChip(f.team_id, true) : null),
         h('span', { class: 'f-by muted sm' }, memberName(S.membersById[f.uploaded_by]) + ' · ' + fmtDate(f.created_at, { day: 'numeric', month: 'short' }) + (f.size_bytes ? ' · ' + fmtSize(f.size_bytes) : '')),
-        (f.uploaded_by === S.me.id || can.admin() || (f.team_id && can.lead(f.team_id))) ? h('button', { class: 'icon-btn sm', 'aria-label': t('delete'), onclick: async () => {
+        (f.uploaded_by === S.me.id || can.manager() || (f.team_id && can.lead(f.team_id))) ? h('button', { class: 'icon-btn sm', 'aria-label': t('delete'), onclick: async () => {
           if (!await confirmBox(t('confirm_delete_file', { name: f.name }), t('delete'))) return;
           await q(sb.from('portal_files').delete().eq('id', f.id));
           if (f.storage_path) await sb.storage.from('portal').remove([f.storage_path]);
@@ -235,6 +235,7 @@ async function filesView(box, { team, folder = '', page }) {
 
 // ───────────── Finance ─────────────
 route('finance', async (view, r) => {
+  if (!can.finance()) { if (!r.embedded) go('#/home'); return; }
   const [ledger, budget] = await Promise.all([
     q(sb.from('portal_ledger').select('*').order('entry_date', { ascending: false }).order('created_at', { ascending: false })),
     q(sb.from('portal_budget').select('*').order('sort').order('category')),

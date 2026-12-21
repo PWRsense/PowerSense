@@ -121,17 +121,19 @@ function fmtSize(b) { if (!b) return ''; if (b < 1024) return b + ' B'; if (b < 
 
 // ───────────── Permissions (the database enforces the same rules) ─────────────
 const can = {
-  admin: () => !!S.me?.is_admin,
-  inTeam: id => can.admin() || S.teamMembers.some(x => x.member_id === S.me?.id && x.team_id === id),
-  lead: id => can.admin() || S.teamMembers.some(x => x.member_id === S.me?.id && x.team_id === id && x.is_lead),
-  anyLead: () => can.admin() || S.teamMembers.some(x => x.member_id === S.me?.id && x.is_lead),
-  announce: id => id ? can.lead(id) : can.admin(),
-  event: id => id ? can.lead(id) : can.admin(),
-  finance: () => can.inTeam('finance'),
+  admin: () => !!S.me?.is_admin,                       // Admin page: people, codes, passwords, settings
+  manager: () => !!(S.me?.is_admin || S.me?.is_manager), // every team-work power (not Admin page, not Finance)
+  finance: () => can.admin() || S.teamMembers.some(x => x.member_id === S.me?.id && x.team_id === 'finance'),
+  inTeam: id => id === 'finance' ? can.finance() : can.manager() || S.teamMembers.some(x => x.member_id === S.me?.id && x.team_id === id),
+  lead: id => id === 'finance' ? can.admin() || S.teamMembers.some(x => x.member_id === S.me?.id && x.team_id === id && x.is_lead)
+    : can.manager() || S.teamMembers.some(x => x.member_id === S.me?.id && x.team_id === id && x.is_lead),
+  anyLead: () => can.manager() || S.teamMembers.some(x => x.member_id === S.me?.id && x.is_lead),
+  announce: id => id ? can.lead(id) : can.manager(),
+  event: id => id ? can.lead(id) : can.manager(),
 };
 const myTeams = () => S.teams.filter(tm => S.teamMembers.some(x => x.member_id === S.me?.id && x.team_id === tm.id));
-const postableTeams = () => can.admin() ? S.teams : myTeams();
-const leadTeams = () => can.admin() ? S.teams : S.teams.filter(tm => can.lead(tm.id));
+const postableTeams = () => can.manager() ? S.teams.filter(tm => can.inTeam(tm.id)) : myTeams();
+const leadTeams = () => S.teams.filter(tm => can.lead(tm.id));
 const teamMembersOf = id => S.teamMembers.filter(x => x.team_id === id).map(x => ({ ...S.membersById[x.member_id], is_lead: x.is_lead })).filter(m => m.id && m.active);
 const teamsOfMember = mid => S.teamMembers.filter(x => x.member_id === mid).map(x => ({ ...S.teamsById[x.team_id], is_lead: x.is_lead })).filter(x => x.id);
 
@@ -311,7 +313,7 @@ function commentsBlock(type, id, startOpen) {
     countEl.textContent = rows.length ? t('n_comments', { n: rows.length }) : t('comment');
     rows.forEach(c => list.append(h('div', { class: 'c' }, avatar(S.membersById[c.author_id], 24),
       h('div', null, h('div', { class: 'c-top' }, h('b', null, memberName(S.membersById[c.author_id])), h('span', { class: 'muted' }, fmtWhen(c.created_at)),
-        (c.author_id === S.me.id || can.admin()) ? h('button', { class: 'link-btn sm', onclick: async () => { await q(sb.from('portal_comments').delete().eq('id', c.id)); load(); } }, t('delete')) : null),
+        (c.author_id === S.me.id || can.manager()) ? h('button', { class: 'link-btn sm', onclick: async () => { await q(sb.from('portal_comments').delete().eq('id', c.id)); load(); } }, t('delete')) : null),
         richText(c.body)))));
   }
   const ta = h('textarea', { rows: 1, placeholder: t('write_comment'), maxlength: 2000, onkeydown: e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send.click(); } });

@@ -11,7 +11,7 @@ route('home', async (view) => {
     q(sb.from('portal_events').select('*').gte('starts_on', from).lte('starts_on', to).order('starts_on').order('start_time', { nullsFirst: true })),
     q(sb.from('portal_updates').select('*').gte('happened_on', from).order('created_at', { ascending: false })),
     q(sb.from('portal_tasks').select('*').eq('assignee_id', S.me.id).neq('status', 'done').order('due_on', { nullsFirst: false })),
-    myTeamIds.length || can.admin() ? q((can.admin() ? sb.from('portal_ideas').select('*') : sb.from('portal_ideas').select('*').in('team_id', myTeamIds)).eq('status', 'new').order('created_at', { ascending: false }).limit(5)) : [],
+    myTeamIds.length || can.manager() ? q((can.manager() ? sb.from('portal_ideas').select('*') : sb.from('portal_ideas').select('*').in('team_id', myTeamIds)).eq('status', 'new').order('created_at', { ascending: false }).limit(5)) : [],
     q(sb.from('portal_activity').select('*').order('created_at', { ascending: false }).limit(10)),
     q(sb.from('portal_tasks').select('id,done_at').eq('status', 'done').gte('done_at', from + 'T00:00:00+04:00')),
   ]);
@@ -68,7 +68,7 @@ route('home', async (view) => {
   tasks.slice(0, 5).forEach(x => taskBox.append(taskLine(x)));
 
   // ideas waiting
-  const ideaBox = (myTeamIds.length || can.admin()) ? h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', null, t('ideas_waiting')), h('a', { class: 'link-btn', href: '#/ideas' }, t('see_all')))) : null;
+  const ideaBox = (myTeamIds.length || can.manager()) ? h('section', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h2', null, t('ideas_waiting')), h('a', { class: 'link-btn', href: '#/ideas' }, t('see_all')))) : null;
   if (ideaBox) {
     if (!ideas.length) ideaBox.append(h('p', { class: 'quiet' }, t('no_ideas_waiting')));
     ideas.forEach(i => ideaBox.append(h('a', { class: 'mini-row', href: '#/ideas?id=' + i.id }, icon('lightbulb', 16), h('span', null, i.title), teamChip(i.team_id, true))));
@@ -165,7 +165,7 @@ route('announcements', async (view) => {
   const list = h('div', { class: 'stack' });
   anns.forEach(a => {
     const who = seen[a.id] || [];
-    const editable = a.author_id === S.me.id || can.admin();
+    const editable = a.author_id === S.me.id || can.manager();
     list.append(h('article', { class: 'panel ann' + (a.important ? ' important' : '') + (a.pinned ? ' pinned' : '') },
       h('header', null,
         h('div', { class: 'ann-tags' }, a.pinned ? h('span', { class: 'chip pin' }, icon('pin', 13), t('pinned')) : null, a.important ? h('span', { class: 'chip imp' }, icon('alert', 13), t('important')) : null, a.team_id ? teamChip(a.team_id, true) : h('span', { class: 'chip sm' }, t('whole_company'))),

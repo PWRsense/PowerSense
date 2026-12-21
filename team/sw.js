@@ -1,6 +1,6 @@
 /* Offline shell: the portal's own files are cached so it opens fast and works like an app.
    Data always comes fresh from the database (never cached here). Bump VERSION on every release. */
-const VERSION = 'ps-team-v1';
+const VERSION = 'ps-team-v2';
 const SHELL = ['./', 'index.html', 'css/app.css?v=1', 'vendor/supabase.js', 'js/config.js?v=1', 'js/icons.js?v=1', 'js/i18n.js?v=1', 'js/core.js?v=1',
   'js/forms.js?v=1', 'js/pages-main.js?v=1', 'js/pages-work.js?v=1', 'js/pages-people.js?v=1', 'js/app.js?v=1',
   'img/logo.png', 'img/logo-light.png', 'img/favicon.png', 'img/icon-192.png', 'fonts/plex-400.woff2', 'fonts/plex-500.woff2', 'fonts/plex-600.woff2', 'fonts/plex-700.woff2'];

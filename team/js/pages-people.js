@@ -9,7 +9,7 @@ function personCard(m) {
       h('b', null, memberName(m)), m.full_name_ar && S.lang !== 'ar' ? h('span', { class: 'ar-name', lang: 'ar', dir: 'rtl' }, m.full_name_ar) : null,
       h('p', { class: 'muted' }, m.title || ''),
       h('div', { class: 'p-teams' }, teams.map(tm => h('span', { class: 'chip team sm', style: { '--tc': tm.color } }, h('i'), teamName(tm), tm.is_lead ? h('em', null, t('lead')) : null)),
-        m.is_admin ? h('span', { class: 'chip sm admin' }, icon('shield', 12), t('admin')) : null),
+        m.is_admin ? h('span', { class: 'chip sm admin' }, icon('shield', 12), t('admin')) : m.is_manager ? h('span', { class: 'chip sm admin' }, icon('shield', 12), t('manager')) : null),
       h('small', { class: 'muted' }, m.user_id ? (m.last_seen_at ? t('last_seen', { w: fmtWhen(m.last_seen_at) }) : t('joined_on', { d: fmtDate(m.joined_at) })) : t('not_joined')),
       m.phone ? h('a', { class: 'link-btn sm', href: 'tel:' + m.phone.replace(/[^\d+]/g, '') }, icon('phone', 13), h('bdi', { dir: 'ltr' }, m.phone)) : null));
 }
@@ -119,13 +119,15 @@ function editMember(m) {
   const name = h('input', { value: m.full_name, maxlength: 80 }), title = h('input', { value: m.title || '', maxlength: 80 });
   const checks = teamChecks(tms.map(x => x.id), tms.filter(x => x.is_lead).map(x => x.id));
   const admin = h('input', { type: 'checkbox', checked: m.is_admin }), active = h('input', { type: 'checkbox', checked: m.active });
+  const manager = h('input', { type: 'checkbox', checked: !!m.is_manager });
   const md = modal({ title: t('edit_person'), body: h('div', { class: 'form' }, h('div', { class: 'row2' }, field(t('full_name'), name), field(t('job_title'), title)),
     field(t('teams'), checks, t('lead_hint')),
     h('label', { class: 'check' }, admin, h('span', null, h('b', null, t('admin')), h('small', null, t('admin_hint')))),
+    h('label', { class: 'check' }, manager, h('span', null, h('b', null, t('manager')), h('small', null, t('manager_hint')))),
     h('label', { class: 'check' }, active, h('span', null, h('b', null, t('can_sign_in')), h('small', null, t('active_hint'))))),
     actions: [h('button', { class: 'btn ghost', onclick: () => md.close() }, t('cancel')), h('button', { class: 'btn primary', onclick: e => busy(e.currentTarget, async () => {
       const { teams, leads } = checks.read();
-      await q(sb.rpc('portal_admin_update_member', { p_member: m.id, p_full_name: name.value, p_title: title.value, p_is_admin: admin.checked, p_active: active.checked, p_teams: teams, p_lead_teams: leads.filter(x => teams.includes(x)) }));
+      await q(sb.rpc('portal_admin_update_member', { p_member: m.id, p_full_name: name.value, p_title: title.value, p_is_admin: admin.checked, p_active: active.checked, p_teams: teams, p_lead_teams: leads.filter(x => teams.includes(x)), p_is_manager: manager.checked }));
       md.close(); await loadBase(); buildShell(); afterSave(t('saved'));
     }) }, t('save'))] });
 }

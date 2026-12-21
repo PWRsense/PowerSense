@@ -104,7 +104,7 @@ function openSubmitTask(task) {
 function openEventForm({ date, item } = {}) {
   const teams = leadTeams();
   if (!teams.length) return toast(t('err_lead_only'), 'bad');
-  const teamSel = teamSelect(teams, item ? (item.team_id || '') : (can.admin() ? '' : teams[0].id), can.admin());
+  const teamSel = teamSelect(teams, item ? (item.team_id || '') : (can.manager() ? '' : teams[0].id), can.manager());
   const title = h('input', { maxlength: 160, value: item?.title || '', placeholder: t('ph_event_title') });
   const kind = select([['meeting', t('k_meeting')], ['deadline', t('k_deadline')], ['milestone', t('k_milestone')], ['event', t('k_event')], ['done', t('k_done')]], item?.kind || 'meeting');
   const d1 = h('input', { type: 'date', value: item?.starts_on || date || todayISO() });
@@ -143,7 +143,7 @@ function openEventForm({ date, item } = {}) {
 function openAnnouncementForm({ item } = {}) {
   const teams = leadTeams();
   if (!teams.length) return toast(t('err_lead_only'), 'bad');
-  const teamSel = teamSelect(teams, item ? (item.team_id || '') : (can.admin() ? '' : teams[0].id), can.admin());
+  const teamSel = teamSelect(teams, item ? (item.team_id || '') : (can.manager() ? '' : teams[0].id), can.manager());
   const title = h('input', { maxlength: 160, value: item?.title || '', placeholder: t('ph_ann_title') });
   const body = h('textarea', { rows: 6, maxlength: 8000, placeholder: t('ph_ann_body') }); body.value = item?.body || '';
   const pinned = h('input', { type: 'checkbox', checked: item ? item.pinned : true });
@@ -164,12 +164,13 @@ function openAnnouncementForm({ item } = {}) {
   });
 }
 
-const FOLDERS = ['pitch', 'product', 'media', 'finance', 'legal', 'other'];
+const ALL_FOLDERS = ['pitch', 'product', 'media', 'finance', 'legal', 'other'];
+const FOLDERS_FOR_ME = () => ALL_FOLDERS.filter(f => f !== 'finance' || can.finance());
 function openFileForm({ team, folder } = {}) {
   const teams = postableTeams();
-  const teamSel = teamSelect(teams, team ?? (can.admin() ? '' : teams[0]?.id), can.admin());
-  if (!teams.length && !can.admin()) return toast(t('err_no_team'), 'bad');
-  const folderSel = select(FOLDERS.map(f => [f, t('folder_' + f)]), folder || 'other');
+  const teamSel = teamSelect(teams, team ?? (can.manager() ? '' : teams[0]?.id), can.manager());
+  if (!teams.length && !can.manager()) return toast(t('err_no_team'), 'bad');
+  const folderSel = select(FOLDERS_FOR_ME().map(f => [f, t('folder_' + f)]), folder || 'other');
   const desc = h('input', { maxlength: 1000, placeholder: t('ph_file_desc') });
   let mode = 'upload';
   const picker = filePicker(true);

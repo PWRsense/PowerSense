@@ -94,7 +94,7 @@ function buildShell() {
       navLink('#/tasks', 'tasks', t('tasks'), 'tasks', true),
       navLink('#/ideas', 'lightbulb', t('ideas'), 'ideas', true),
       navLink('#/files', 'folder', t('files'), 'files'),
-      navLink('#/finance', 'wallet', t('finance'), 'finance'),
+      can.finance() ? navLink('#/finance', 'wallet', t('finance'), 'finance') : null,
       h('h4', null, h('a', { href: '#/teams', dataset: { nav: 'teams' } }, t('teams'))),
       S.teams.map(tm => h('a', { href: '#/team/' + tm.id, class: 'nav-a team-a', dataset: { nav: 'team:' + tm.id }, style: { '--tc': tm.color } }, h('i'), h('span', null, teamName(tm)), can.inTeam(tm.id) && !can.admin() ? h('small', null, t('yours')) : null)),
       h('h4', null, t('company')),
@@ -128,7 +128,7 @@ async function refreshBadges() {
   const [anns, reads, tasks, ideas] = await Promise.all([
     sb.from('portal_announcements').select('id'), sb.from('portal_reads').select('announcement_id').eq('member_id', S.me.id),
     sb.from('portal_tasks').select('id', { count: 'exact', head: true }).eq('assignee_id', S.me.id).in('status', ['todo', 'doing']),
-    ids.length || can.admin() ? (can.admin() ? sb.from('portal_ideas').select('id', { count: 'exact', head: true }) : sb.from('portal_ideas').select('id', { count: 'exact', head: true }).in('team_id', ids)).eq('status', 'new') : { count: 0 }]);
+    ids.length || can.manager() ? (can.manager() ? sb.from('portal_ideas').select('id', { count: 'exact', head: true }) : sb.from('portal_ideas').select('id', { count: 'exact', head: true }).in('team_id', ids)).eq('status', 'new') : { count: 0 }]);
   const read = new Set((reads.data || []).map(r => r.announcement_id));
   const set = (k, n) => { const b = $('#badge-' + k); if (b) { b.textContent = n; b.hidden = !n; } };
   set('announcements', (anns.data || []).filter(a => !read.has(a.id)).length);
@@ -144,7 +144,7 @@ function openQuick() {
     postableTeams().length && ['tasks', t('add_task'), t('qa_task'), () => openTaskForm({})],
     can.anyLead() && ['calendar', t('add_event'), t('qa_event'), () => openEventForm({})],
     can.anyLead() && ['megaphone', t('new_announcement'), t('qa_ann'), () => openAnnouncementForm({})],
-    (postableTeams().length || can.admin()) && ['upload', t('add_files'), t('qa_file'), () => openFileForm({})],
+    (postableTeams().length || can.manager()) && ['upload', t('add_files'), t('qa_file'), () => openFileForm({})],
     can.finance() && ['wallet', t('add_entry'), t('qa_finance'), () => openLedgerForm({})],
   ].filter(Boolean);
   const m = modal({ title: t('quick_add'), body: h('div', { class: 'quick' }, items.map(([ic, l, d, fn]) => h('button', { class: 'quick-item', onclick: () => { m.close(); fn(); } }, h('span', { class: 'qi-ic' }, icon(ic, 20)), h('span', null, h('b', null, l), h('small', null, d))))) });
@@ -156,7 +156,7 @@ async function openSearch() {
   const out = h('div', { class: 'results', role: 'listbox' });
   const m = modal({ title: t('search'), body: h('div', null, inp, out) });
   let timer, active = 0;
-  const pages = [['#/home', t('home'), 'home'], ['#/announcements', t('announcements'), 'megaphone'], ['#/calendar', t('calendar'), 'calendar'], ['#/journey', t('journey'), 'route'], ['#/tasks', t('tasks'), 'tasks'], ['#/ideas', t('ideas'), 'lightbulb'], ['#/files', t('files'), 'folder'], ['#/finance', t('finance'), 'wallet'], ['#/people', t('people'), 'users'], ['#/profile', t('my_profile'), 'user'], ...S.teams.map(tm => ['#/team/' + tm.id, teamName(tm), 'users'])];
+  const pages = [['#/home', t('home'), 'home'], ['#/announcements', t('announcements'), 'megaphone'], ['#/calendar', t('calendar'), 'calendar'], ['#/journey', t('journey'), 'route'], ['#/tasks', t('tasks'), 'tasks'], ['#/ideas', t('ideas'), 'lightbulb'], ['#/files', t('files'), 'folder'], ...(can.finance() ? [['#/finance', t('finance'), 'wallet']] : []), ['#/people', t('people'), 'users'], ['#/profile', t('my_profile'), 'user'], ...S.teams.map(tm => ['#/team/' + tm.id, teamName(tm), 'users'])];
   const show = rows => {
     clear(out); active = 0;
     if (!rows.length) return out.append(h('p', { class: 'quiet' }, t('no_results')));
