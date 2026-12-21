@@ -1,16 +1,16 @@
 // Founders page: team list + language toggle. Edit the TEAM list to change names or roles.
 const TEAM = [
   ['Majed Said Al-Sahib', 'ماجد سعيد الساحب', 'CEO', 'Chief Executive Officer', 'الرئيس التنفيذي'],
-  ['Adam Khalid AlHusaini', 'آدم خالد الحسيني', 'CTO', 'Chief Technology Officer', 'الرئيس التقني'],
-  ['Moosa Ibrahim Al-Balushi', 'موسى إبراهيم البلوشي', 'R&D', 'R&D Officer', 'مسؤول البحث والتطوير'],
+  ['Adam Khalid AlHusaini', 'آدم خالد الحسيني', 'Co-CEO & CTO', 'Co-Chief Executive Officer & Chief Technology Officer', 'الرئيس التنفيذي المشارك والرئيس التقني'],
+  ['Moosa Ibrahim Al-Balushi', 'موسى إبراهيم البلوشي', 'R&D', 'Research & Development', 'البحث والتطوير'],
   ['Wajd Badar Al-Hasani', 'وجد بدر الحسني', 'COO', 'Chief Operating Officer', 'الرئيس التشغيلي'],
   ['Ruqaya Salim Al Rahbi', 'رقية سالم الرحبي', 'CFO', 'Chief Financial Officer', 'المدير المالي'],
   ['Zainab Saud Al-Hadrami', 'زينب سعود الحضرمي', 'CMO', 'Chief Marketing Officer', 'مدير التسويق'],
-  ['Alhassan Abdulhakeem Almaini', 'الحسن عبدالحكيم المعيني', 'R&D', 'Research and Development', 'البحث والتطوير'],
-  ['Ghadeer Hamza Allawati', 'غدير حمزة اللواتي', 'HR', 'Human Resources', 'الموارد البشرية'],
+  ['Alhassan Abdulhakeem Almaini', 'الحسن عبدالحكيم المعيني', 'R&D', 'Research & Development', 'البحث والتطوير'],
+  ['Ghadeer Hamza Allawati', 'غدير حمزة اللواتي', '', 'Marketing & Communications', 'التسويق والتواصل'],
   ['Fadwa Salim Alyahmedi', 'فدوى سالم اليحمدي', 'PR', 'Public Relations', 'العلاقات العامة'],
-  ['Weam Mohamed Al Falahi', 'وئام محمد الفلاحي', 'QA', 'Quality Assurance', 'ضمان الجودة'],
-  ['Noor Said Al-Alawi', 'نور سعيد العلوي', 'MP', 'Media and Production', 'الإعلام والإنتاج'],
+  ['Wiam Mohamed Al Falahi', 'وئام محمد الفلاحي', 'QA', 'Quality Assurance & Testing', 'ضمان الجودة والاختبار'],
+  ['Noor Said Al-Alawi', 'نور سعيد العلوي', 'MPM', 'Media Production Manager', 'مدير الإنتاج الإعلامي'],
 ];
 
 function initials(name) {
